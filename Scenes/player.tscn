@@ -1,0 +1,63 @@
+[gd_scene load_steps=10 format=3 uid="uid://c3mgbm1bllh7s"]
+
+[ext_resource type="Script" path="res://Scripts/player.gd" id="1_nmdwa"]
+[ext_resource type="Texture2D" uid="uid://d1318f4puq32x" path="res://Assets/sprites/Idle Bomber.png" id="2_uf7sd"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5kk8f"]
+atlas = ExtResource("2_uf7sd")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7iv47"]
+atlas = ExtResource("2_uf7sd")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e25ys"]
+atlas = ExtResource("2_uf7sd")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_snemw"]
+atlas = ExtResource("2_uf7sd")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1ytcy"]
+atlas = ExtResource("2_uf7sd")
+region = Rect2(128, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_nls26"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5kk8f")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7iv47")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e25ys")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_snemw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1ytcy")
+}],
+"loop": true,
+"name": &"default",
+"speed": 7.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mi5rb"]
+radius = 13.0
+
+[node name="Player" type="CharacterBody2D"]
+script = ExtResource("1_nmdwa")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-1, -5)
+sprite_frames = SubResource("SpriteFrames_nls26")
+autoplay = "default"
+frame_progress = 0.181627
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-1, -4)
+shape = SubResource("CircleShape2D_mi5rb")
